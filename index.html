@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiran's Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Night Mode Variables (Default) */
+            --bg-gradient: linear-gradient(to right, #232526, #414345);
+            --glass-bg: rgba(0, 0, 0, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --panel-bg: rgba(0, 0, 0, 0.2);
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --primary-accent: #FF6A00;
+            --btn-gradient: linear-gradient(45deg, #FF6A00, #FFB347);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Keep Light Mode intact if user toggles it, but update to match structure */
+        body.light-mode {
+            --bg-gradient: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --panel-bg: rgba(255, 255, 255, 0.8);
+            --text-main: #333333;
+            --text-muted: rgba(0, 0, 0, 0.6);
+            --input-bg: rgba(0, 0, 0, 0.05);
+            --primary-accent: #FF6A00;
+            /* Keep orange accent */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.5s ease;
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* AUTH VIEW */
+        #auth-view {
+            max-width: 450px;
+            height: auto;
+            margin: auto;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 24px;
+        }
+
+        #auth-view h1 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary-accent);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.2);
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--btn-gradient);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 106, 0, 0.4);
+        }
+
+        .link-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+            color: var(--primary-accent);
+        }
+
+        /* DASHBOARD VIEW */
+        #dashboard-view {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-actions button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .header-actions button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--primary-accent);
+        }
+
+        .theme-toggle {
+            font-size: 1.2rem;
+            padding: 4px !important;
+            border-radius: 50% !important;
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* CONTENT GRID - Swapped Layout (1fr Editor, 320px Sidebar) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            /* Editor Left (flex), Sidebar Right (fixed) */
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR (RIGHT) */
+        .sidebar {
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 1px solid var(--glass-border);
+            /* Changed to Left Border */
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            order: 2;
+            /* HTML order fallback/Visual order */
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .search-box {
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .search-box input {
+            padding-left: 36px;
+            padding-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.6;
+        }
+
+        .notes-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .note-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .note-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-2px);
+        }
+
+        .note-item.active {
+            border-color: var(--primary-accent);
+            background: rgba(255, 106, 0, 0.1);
+        }
+
+        .note-item h4 {
+            margin: 0 0 5px 0;
+            font-weight: 500;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 25px;
+        }
+
+        .note-item span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .delete-btn-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            padding: 0;
+        }
+
+        .delete-btn-icon:hover {
+            color: #ff6b6b;
+            transform: scale(1.1);
+        }
+
+        /* EDITOR (LEFT) */
+        .editor-panel {
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            overflow-y: auto;
+            /* background: var(--panel-bg); Removed distinct bg for cleaner blend */
+            order: 1;
+        }
+
+        #note-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            border-bottom: 2px solid var(--glass-border);
+            border-radius: 0;
+            margin-bottom: 1.5rem;
+            padding: 10px 0;
+            color: var(--text-main);
+        }
+
+        #note-title:focus {
+            border-color: var(--primary-accent);
+            box-shadow: none;
+        }
+
+        #note-title::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        #note-text {
+            flex-grow: 1;
+            resize: none;
+            background: transparent;
+            border: none;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        #note-text:focus {
+            box-shadow: none;
+        }
+
+        #note-text::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .status-msg {
+            margin-top: 10px;
+            text-align: right;
+            font-size: 0.9rem;
+            height: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .success {
+            color: #4ade80;
+        }
+
+        .error {
+            color: #ff6b6b;
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                display: flex;
+                flex-direction: column-reverse;
+            }
+
+            /* List Bottom, Editor Top */
+            .sidebar {
+                max-height: 350px;
+                border-left: none;
+                border-top: 1px solid var(--glass-border);
+                order: 2;
+            }
+
+            .editor-panel {
+                min-height: 500px;
+                order: 1;
+            }
+
+            .header-actions span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Auth View -->
+        <div id="auth-view" class="glass-panel">
+            <h1 id="auth-title">Welcome</h1>
+            <p id="auth-subtitle" style="color: var(--text-muted); margin-bottom: 2rem;">Login to access your notes</p>
+            <form id="auth-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required placeholder="e.g. kiran">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <div id="error-msg" class="status-msg error" style="text-align: center; margin-bottom: 10px;"></div>
+                <button type="submit" id="submit-btn" class="main-btn">Login</button>
+            </form>
+            <p class="link-text" id="toggle-auth">Don't have an account? Register</p>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="glass-panel hidden">
+            <header>
+                <h2>Kiran's Notes</h2>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-btn" title="Toggle Theme">🌗</button>
+                    <button id="new-note-btn">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                        </svg>
+                        <span>New Note</span>
+                    </button>
+                    <button id="logout-btn">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path
+                                d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5a2 2 0 00-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 002 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                        </svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-grid">
+                <!-- Editor Panel (LEFT) -->
+                <main class="editor-panel">
+                    <input type="text" id="note-title" placeholder="Note Title...">
+                    <textarea id="note-text" placeholder="Start writing something amazing..."></textarea>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                        <span id="save-status" class="status-msg"></span>
+                        <button id="save-btn" class="main-btn"
+                            style="width: auto; padding: 10px 30px; margin: 0; display: flex; align-items: center; gap: 8px;">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+                            </svg>
+                            Save Note
+                        </button>
+                    </div>
+                </main>
+
+                <!-- Sidebar List (RIGHT) -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <h3>Your Notes</h3>
+                        <div class="search-box">
+                            <svg class="icon" viewBox="0 0 24 24"
+                                style="left: 10px; top: 12px; position: absolute; opacity: 0.6">
+                                <path
+                                    d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                            </svg>
+                            <input type="text" id="search-input" placeholder="Search notes...">
+                        </div>
+                    </div>
+                    <div id="notes-list" class="notes-list">
+                        <!-- Notes will be injected here -->
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000';
+        let token = localStorage.getItem('token');
+        let isLoginMode = true;
+        let currentNotes = [];
+        let activeNoteId = null;
+
+        // DOM Elements
+        const authView = document.getElementById('auth-view');
+        const dashboardView = document.getElementById('dashboard-view');
+        const authForm = document.getElementById('auth-form');
+        const notesList = document.getElementById('notes-list');
+        const noteTitleInput = document.getElementById('note-title');
+        const noteTextInput = document.getElementById('note-text');
+        const saveStatus = document.getElementById('save-status');
+        const searchInput = document.getElementById('search-input');
+        const themeBtn = document.getElementById('theme-btn');
+
+        // Theme Init
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+        });
+
+        // Init
+        if (token) showDashboard();
+        else showAuth();
+
+        function showAuth() {
+            authView.classList.remove('hidden');
+            dashboardView.classList.add('hidden');
+            document.querySelector('.container').style.height = 'auto';
+            updateAuthUI();
+        }
+
+        function showDashboard() {
+            authView.classList.add('hidden');
+            dashboardView.classList.remove('hidden');
+            document.querySelector('.container').style.height = '90vh';
+            fetchNotes();
+        }
+
+        function showMessage(msg, type) {
+            saveStatus.innerText = msg;
+            saveStatus.className = 'status-msg ' + type;
+            setTimeout(() => saveStatus.innerText = '', 3000);
+        }
+
+        function updateAuthUI() {
+            document.getElementById('auth-title').innerText = isLoginMode ? 'Welcome' : 'Join Us';
+            document.getElementById('submit-btn').innerText = isLoginMode ? 'Login' : 'Register';
+            document.getElementById('toggle-auth').innerText = isLoginMode ? "Don't have an account? Register" : "Have an account? Login";
+        }
+
+        // Auth Logic
+        document.getElementById('toggle-auth').addEventListener('click', () => {
+            isLoginMode = !isLoginMode;
+            updateAuthUI();
+        });
+
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            const endpoint = isLoginMode ? '/login' : '/register';
+
+            try {
+                const btn = document.getElementById('submit-btn');
+                const originalText = btn.innerText;
+                btn.innerText = 'Processing...';
+
+                const res = await fetch(`${API_URL}${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+
+                btn.innerText = originalText;
+
+                if (!res.ok) throw new Error(await res.text());
+
+                if (isLoginMode) {
+                    const data = await res.json();
+                    localStorage.setItem('token', data.accessToken);
+                    token = data.accessToken;
+                    showDashboard();
+                } else {
+                    alert('Registered! Please login.');
+                    isLoginMode = true;
+                    updateAuthUI();
+                    document.getElementById('password').value = '';
+                }
+            } catch (error) {
+                document.getElementById('error-msg').innerText = error.message;
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            token = null;
+            showAuth();
+        });
+
+        // Notes Logic
+        document.getElementById('new-note-btn').addEventListener('click', () => {
+            activeNoteId = null;
+            noteTitleInput.value = '';
+            noteTextInput.value = '';
+            renderNotes();
+        });
+
+        async function fetchNotes() {
+            try {
+                const res = await fetch(`${API_URL}/notes`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.status === 401 || res.status === 403) return document.getElementById('logout-btn').click();
+                currentNotes = await res.json();
+                renderNotes();
+            } catch (e) { console.error(e); }
+        }
+
+        function renderNotes() {
+            notesList.innerHTML = '';
+
+            const filter = searchInput.value.toLowerCase();
+            const filtered = currentNotes.filter(n => n.title.toLowerCase().includes(filter));
+
+            if (filtered.length === 0) {
+                notesList.innerHTML = '<p style="text-align: center; opacity: 0.6; padding: 1rem;">No notes found.</p>';
+                return;
+            }
+
+            filtered.forEach(note => {
+                const div = document.createElement('div');
+                div.className = `note-item ${activeNoteId === note._id ? 'active' : ''}`;
+                div.innerHTML = `
+                    <h4>${escapeHtml(note.title)}</h4>
+                    <span>${new Date(note.updatedAt).toLocaleDateString()}</span>
+                    <button class="delete-btn-icon">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    </button>
+                `;
+                div.onclick = () => loadNote(note);
+                div.querySelector('.delete-btn-icon').onclick = (e) => deleteNote(note._id, e);
+                notesList.appendChild(div);
+            });
+        }
+
+        searchInput.addEventListener('input', renderNotes);
+
+        function loadNote(note) {
+            activeNoteId = note._id;
+            noteTitleInput.value = note.title;
+            noteTextInput.value = note.text;
+            renderNotes();
+        }
+
+        document.getElementById('save-btn').addEventListener('click', async () => {
+            const title = noteTitleInput.value.trim();
+            const text = noteTextInput.value;
+
+            if (!title) return showMessage('Title required', 'error');
+
+            const method = activeNoteId ? 'PUT' : 'POST';
+            const url = activeNoteId ? `${API_URL}/notes/${activeNoteId}` : `${API_URL}/notes`;
+
+            try {
+                const btn = document.getElementById('save-btn');
+                btn.innerHTML = 'Saving...';
+
+                const res = await fetch(url, {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ title, text })
+                });
+
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Failed');
+
+                showMessage('Saved Successfully', 'success');
+                if (!activeNoteId) activeNoteId = data._id;
+                fetchNotes();
+            } catch (err) {
+                showMessage(err.message, 'error');
+            } finally {
+                document.getElementById('save-btn').innerHTML = `<svg class="icon" viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg> Save Note`;
+            }
+        });
+
+        async function deleteNote(id, e) {
+            e.stopPropagation();
+            if (!confirm('Delete this note?')) return;
+
+            try {
+                await fetch(`${API_URL}/notes/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (activeNoteId === id) {
+                    activeNoteId = null;
+                    noteTitleInput.value = '';
+                    noteTextInput.value = '';
+                }
+                fetchNotes();
+            } catch (err) { console.error(err); }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return text;
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+
+</html>
